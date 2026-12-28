@@ -43471,6 +43471,18 @@
               "title": "Available On Public Internet",
               "type": "boolean"
             },
+            "awaits_client_registration": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "True while a catalog server that registers its own OAuth client has none. Admins only.",
+              "title": "Awaits Client Registration"
+            },
             "byok_api_key_help_url": {
               "anyOf": [
                 {
@@ -47674,6 +47686,18 @@
               "title": "Available On Public Internet",
               "type": "boolean"
             },
+            "awaits_client_registration": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "True while a catalog server that registers its own OAuth client has none. Admins only.",
+              "title": "Awaits Client Registration"
+            },
             "byok_api_key_help_url": {
               "anyOf": [
                 {
@@ -48324,6 +48348,46 @@
             "servers"
           ],
           "title": "MCPCatalogInstallRequest",
+          "type": "object"
+        },
+        "MCPCatalogInstallResponse": {
+          "properties": {
+            "errors": {
+              "items": {
+                "$ref": "#/components/schemas/MCPConnectorImportFailure"
+              },
+              "title": "Errors",
+              "type": "array"
+            },
+            "imported": {
+              "items": {
+                "$ref": "#/components/schemas/MCPConnectorImportResult"
+              },
+              "title": "Imported",
+              "type": "array"
+            },
+            "skipped": {
+              "items": {
+                "$ref": "#/components/schemas/MCPConnectorImportSkipped"
+              },
+              "title": "Skipped",
+              "type": "array"
+            },
+            "unregistered": {
+              "items": {
+                "$ref": "#/components/schemas/MCPConnectorImportFailure"
+              },
+              "title": "Unregistered",
+              "type": "array"
+            }
+          },
+          "required": [
+            "imported",
+            "skipped",
+            "errors",
+            "unregistered"
+          ],
+          "title": "MCPCatalogInstallResponse",
           "type": "object"
         },
         "MCPConnectorEntry": {
@@ -51906,7 +51970,7 @@
               "content": {
                 "application/json": {
                   "schema": {
-                    "$ref": "#/components/schemas/MCPConnectorImportResponse"
+                    "$ref": "#/components/schemas/MCPCatalogInstallResponse"
                   }
                 }
               },
