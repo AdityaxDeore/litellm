@@ -63,7 +63,8 @@ def assert_param_contract(
         {
             "error": {
                 "message": f"litellm.UnsupportedParamsError: {litellm_provider} does not support parameters: "
-                f"{unsupported}, for model={base.expected_provider_request['model']}. To drop these, set "
+                f"{unsupported}, for model={str(base.litellm_request['model']).removeprefix(f'{litellm_provider}/')}. "
+                "To drop these, set "
                 "`litellm.drop_params=True` or for proxy:\n\n`litellm_settings:\n drop_params: true`\n. \n If you "
                 f"want to use these params dynamically send allowed_openai_params={unsupported} in your request.\n\n"
                 f"LiteLLM: model group '{base.litellm_request['model']}' failed with the error above. "
